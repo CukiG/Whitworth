@@ -92,3 +92,21 @@ The machine-generated summary that carried the first session into the second, ex
 >
 > **5. 建议的下一步**
 > - 用户提供具体的形式化对象（命题陈述、证明草稿或前序讨论要点）后，即可开始编写对应的 Lean 代码（定义、`theorem` 声明与证明，可先用 `by sorry` 占位再逐步填充），并根据需要选择 Mathlib 依赖与证明策略（`simp`、`ring`、`induction` 等）。
+
+---
+
+## Session 3 — The formalisation continuation (all four debate targets)
+
+**Request.** "Yes, please continue with the remaining formalisation targets, in the order of importance (I might run out of tokens)."
+
+**What was done.** The workspace copy of `Whitworth.lean` (session 2's 13-content-theorem core, identical in both locations) was extended in order of importance, and the extended file was actually compiled: `elan` + Lean **4.36.0** were installed in the sandbox and `lean Whitworth.lean` exits **0** (no warnings, no `sorry`, no `axiom` declarations, zero imports; 51 theorem declarations, 815 lines).
+
+- **§4 — the survivor theorem** (target 1). New definitions `Eigenmode` (h ∘ g = χ(g)·h) and `MatesSelf` (constant self-mismatch, the tilt-free gauge). The headline `survivor_theorem`: a plate mates with itself under a motion iff it is (flat offset) + (χ = −1 eigenmode) — the undetectable error shapes are exactly the eigenfunctions of the schedule with the sign character. Plus `eigenmode_neg_one` (the χ = −1 spelling), `characters_split` (the −1 and +1 eigenspaces meet only in zero — flatness is the trivial character), `eigenmode_compose` (χ multiplicative), and the mismatch-level spelling `survivor_theorem_centered` for the centered flip.
+- **§5 — the rotation case analysis** (target 2), exact over ℚ. Fixed axis: the wedge x₁ is a χ = −1 eigenmode and mates under every slide (`wedge_undetectable_by_flips`, `wedge_trio` — a flip-only schedule can never certify flatness). Fixed 90°: `quarter_detects_wedge` (one quarter turn provably detects the wedge) while the four-lobed mode x₁x₂(x₁²−x₂²) — the rational sin 4θ — mates under both the flip and the flipped quarter turn (`fourLobed_undetectable_by_fixed_quarter`): MCode's `sin(4kθ)` survivor row as a theorem. The engine `survivor_reduction`: F-odd ∧ (F∘ρ)-odd ⇒ ρ-invariant.
+- **§6 — the density requirement** (target 3). `survivors_invariant_under_subgroup`: survivors are invariant under every iterate ρ^[n], i.e. the full generated subgroup ⟨ρ⟩; `invariant_compose`, `rotQ_order_four` (the quarter turn has order exactly 4 — finite order is precisely what leaves q-lobed harmonics undetectable). The analytic half (dense subgroup + continuity ⇒ constants) is honestly declared as the interface to a Mathlib port — it needs ℝ, topology and continuity, which a zero-dependency file over ℚ cannot state.
+- **§7 — one-sided monotonicity** (target 4). `NonInterference` (the mating inequality), `scraping_preserves_clearance` (clearance is downward-closed — scraping only removes material), `infimum_stays_compliant` (the compliant plates are closed under the pointwise infimum — the Tarski-style fixed point the process converges to), `le_infFun` / `scraping_only_removes` (lattice structure), `scraping_descends` (iterated scraping is a monotone nonincreasing sequence).
+
+**Verification notes.** Two compile iterations were needed: core Lean (no Mathlib) lacks `sub_zero`, `mul_assoc`, `le_rfl`, `le_total` and `neg_neg` at the generic level — all such steps were restructured onto `grind` (which does both linear arithmetic and comm-ring normalization over `Rat`, and congruence closure through pair constructors when fed component facts). `#print axioms` is embedded at the end of the file: sampled theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`scraping_descends` on none).
+
+**Deliverable.** `Whitworth.lean` (51 theorems), the companion `whitworth_lean/README.md` (new theorem table rows, updated scope), and the project `README.md` (status + roadmap) — all pushed to `CukiG/Whitworth`.
+

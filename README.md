@@ -4,9 +4,9 @@ This repository archives the source discussion for — and is the working home o
 
 ## Status
 
-A first machine-checked core exists: [`whitworth_lean/Whitworth.lean`](whitworth_lean/Whitworth.lean) — one file, zero dependencies (no imports, no Mathlib, no lake) — proving the GLM entry's central claims: the gauge split, the ball-and-socket sphere pair, the parity obstruction ("why three, exactly"), and the twist row of the responsibility matrix.
+The machine-checked core exists: [`whitworth_lean/Whitworth.lean`](whitworth_lean/Whitworth.lean) — one file, zero dependencies (no imports, no Mathlib, no lake) — proving the GLM entry's central claims (the gauge split, the ball-and-socket sphere pair, the parity obstruction "why three, exactly", the twist row of the responsibility matrix) AND the debate synthesis's four formalisation targets (§4 the survivor theorem; §5 the rotation case analysis: wedge vs. quarter turn vs. the 4-lobed mode; §6 the density requirement; §7 the one-sided monotone infimum).
 
-It was developed and checked in a parallel working session on **Lean 4.36.0** (`lean Whitworth.lean` exits 0; no `sorry`; every theorem depends only on Lean's three standard axioms `propext`, `Classical.choice`, `Quot.sound`, per `#print axioms`), as recorded in [`whitworth_lean/README.md`](whitworth_lean/README.md). The archiving session re-verified the file statically — zero imports, no `sorry`, no `axiom` declarations, 15 top-level `theorem` declarations (the companion table's 13 content theorems, the `sphere_pair_mismatch'` re-spelling, and the `turnOver_isom` lemma) plus 10 `@[simp]` helper lemmas — and re-ran the numerical script with all results reproduced; it did not recompile the file (no Lean toolchain in that sandbox). Re-check locally with `lean Whitworth.lean`; an `elan` installation reads the pinned [`whitworth_lean/lean-toolchain`](whitworth_lean/lean-toolchain) automatically.
+It was developed on **Lean 4.36.0** and recompiled in this repository's archiving session: `lean Whitworth.lean` exits 0 with no warnings, no `sorry`, no `axiom` declarations and zero imports; 51 theorem declarations (25 from the first core, 26 added by the formalisation-continuation session); sampled theorems depend only on Lean's three standard axioms `propext`, `Classical.choice`, `Quot.sound`, per `#print axioms` checks embedded at the end of the file. See [`whitworth_lean/README.md`](whitworth_lean/README.md) for the theorem-by-theorem table. Re-check locally with `lean Whitworth.lean` (takes under a second); an `elan` installation reads the pinned [`whitworth_lean/lean-toolchain`](whitworth_lean/lean-toolchain) automatically.
 
 ## Contents
 
@@ -27,10 +27,10 @@ It was developed and checked in a parallel working session on **Lean 4.36.0** (`
 
 ## Roadmap (remaining)
 
-1. **Uniqueness of the sphere** as the two-plate survivor (the incommensurate-slide / dense-rotation character argument) — deliberately not yet formalized.
-2. **Ripple and lobed rows** of the responsibility matrix (periodic modes; $\sin q\theta$ invariance under rational rotation schedules).
-3. **The infimum / defect argument** — scraping as a monotone, one-sided iteration; Tarski-style fixed point; damage as an information channel.
-4. **A port to ℝ with Mathlib** of the field-generic identities (`Rat → ℝ`), which would introduce a lake-managed project.
+1. **The analytic half of the density requirement** — a dense subgroup ⟨ρ⟩ ⊆ SO(2) forcing CONTINUOUS invariants to be constant. The algebraic half is proven (`survivors_invariant_under_subgroup`); this step needs ℝ, topology, continuity.
+2. **Uniqueness of the sphere** as the two-plate survivor (the incommensurate-slide / dense-rotation character argument) — depends on item 1.
+3. **Ripple and general q-lobed rows** beyond q = 2 (saddle) and q = 4 (wind), both done exactly; periodic modes under rational schedules for other q.
+4. **A port to ℝ with Mathlib** of the field-generic identities (`Rat → ℝ`) together with item 1, which would introduce a lake-managed project.
 
 ## Known gaps
 
