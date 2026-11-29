@@ -5,7 +5,7 @@
 **Record compiled:** 2026-11-29 (UTC)
 **Repository:** CukiG/Whitworth
 
-**Provenance and redaction note.** The first session ran out of context and was continued via an automated machine-generated summary, reproduced verbatim in Appendix A. The transcript below reconstructs the discussion from that summary plus the verbatim messages and actions that followed it. A GitHub personal access token was shared in-band by the user to authorise this upload; it is **redacted everywhere** and must never appear in any file.
+**Provenance and redaction note.** The first session ran out of context and was continued via an automated machine-generated summary, reproduced verbatim in Appendix A. The transcript below reconstructs the discussion from that summary plus the verbatim messages and actions that followed it. A GitHub personal access token was shared in-band by the user to authorise the uploads; it is **redacted everywhere** and must never appear in any file. A parallel working session (a second assistant conversation sharing the same workspace) produced the Lean and numerical artefacts recorded in section 4; its messages are quoted by the user, not reproduced here.
 
 ---
 
@@ -21,7 +21,7 @@ No task or subject matter accompanied this message, and no substantive exchange 
 
 **Assistant:** The request was blocked at that point: the conversation history contained no identified "uncovered" material — no mathematical propositions, definitions, proof sketches, or technical conclusions had been located. The assistant asked for a concrete formalisation target and outlined the approach once one existed: Lean 4 definitions and `theorem` declarations with `sorry` placeholders, filled in using Mathlib tactics (`simp`, `ring`, `induction`, ...).
 
-## 3. Archive request (current message)
+## 3. Archive request (first upload)
 
 **User:** "I created a GitHub repository, please upload all the necessary files (including the full log off this discussion). PAT (I'll delete it soon): **[REDACTED]**"
 
@@ -29,19 +29,43 @@ No task or subject matter accompanied this message, and no substantive exchange 
 
 1. **Workspace survey.** The working environment contained one user-uploaded document: `Constructive mathematics — the Whitworth debate.md` (~50 KB), plus a placeholder README stub left by an earlier session (replaced by this archive's README). The Whitworth debate document is the material the earlier "formalise what we uncovered so far" request referred to; it evidently arrived after — or was overlooked during — the first session, whose summary had recorded no files.
 2. **Source document read and mapped.** It is a multi-model debate (the author in conversation with Gemini 3.6 Flash, Claude Sonnet 5.5, ChatGPT, and Gemini 4 Hydrogen) on the mathematical and philosophical content of Whitworth's 1840 three-plate method. Its final synthesis contains the formalisation targets: the Survivor theorem (undetectable error modes as simultaneous eigenfunctions of the placement group with the sign character), the rotation-subgroup case analysis (odd functions / $\sin(4k\theta)$ / constants), the dense-subgroup requirement on relative rotations, and the one-sided monotone "pointwise infimum" analysis of scraping, ending in an adjudication of all contributions and the arc artifact → relation → law.
-3. **Access verified.** The supplied token authenticates as **CukiG**. The target repository was located: **CukiG/Whitworth**, created 2026-11-29T08:18:07Z, public, default branch `main`, empty (no commits).
+3. **Access verified.** The supplied token authenticates as **CukiG**. The target repository was located: **CukiG/Whitworth**, created 2026-11-29T08:18:07Z, public, default branch `main`.
 4. **Archive authored.** `README.md` (project overview, formalisation targets, roadmap) and this file; the user's source document was kept verbatim under `sources/`.
-5. **Upload.** All three files pushed to `main` as a single initial commit; the upload was then verified through the GitHub API.
+5. **Upload.** All three files pushed to `main` in one commit (`cf1b689`, on top of the repository's auto-generated initial commit); the upload was verified through the GitHub API (file sizes byte-identical to the local copies).
 6. **Security.** The token was used only in memory for the API calls. It appears in no file, no commit, and is redacted above. It should be revoked/deleted by its owner as planned.
 
-## Project state at upload time
+## 4. Follow-up: the Lean artefacts
+
+**User:** "In your previous turn, you mentioned « Whitworth.lean — 13 theorems, zero dependencies (no Mathlib, no lake; lean Whitworth.lean exits 0 on Lean 4.36.0, no sorry, axioms are only Lean's standard three): » If created files exist, add them to the repository."
+
+**User (shortly after):** "I can upload you the file if needed"
+
+**Assistant:** The quoted line was not produced by this session — it comes from a **parallel working session** (a second assistant conversation sharing this workspace), where the Lean work was actually done. No upload was needed: a re-survey of the workspace found that session's artefacts already present:
+
+- `whitworth-lean/Whitworth.lean` — byte-identical copy also at `download/whitworth_lean/Whitworth.lean` (377 lines, 15,311 bytes)
+- `download/whitworth_lean/README.md` (companion notes) and `download/whitworth_lean/lean-toolchain` (pinning `leanprover/lean4:v4.36.0`)
+- `scripts/whitworth_verify.py` — byte-identical copy also at `download/whitworth_verify.py` (numpy numerical checks)
+- `download/whitworth_debate_GLM_entry.md` — the GLM entry into the debate, i.e. the document that `Whitworth.lean` formalizes
+
+Checks performed in this session before uploading:
+
+- **Static check of the Lean file** (full read plus pattern search): zero imports; no `sorry`; no `axiom` declarations; no `native_decide`; 15 top-level `theorem` declarations (the companion README's 13 content theorems, plus the `sphere_pair_mismatch'` re-spelling and the `turnOver_isom` lemma) and 10 `@[simp]` helper theorems.
+- **Numerical re-run** of `scripts/whitworth_verify.py` (numpy 2.1.3, fixed seed): every block reproduced the entry's reported numbers — the sphere pair mates under random rich placements (affine residuals 4.6e-17…1.2e-16) while the tilt-free gauge kills it under a pure slide (constant residual 2.0e-1); the classical deception is rotation-robust when centered (residuals ≈ 3e-17); the quartic pair is killed (1.5e-1); the twist is blind to translation (0…2.6e-17) and killed by a 45°/90° turn (2.0e-1 / 3.4e-1); the lobed mode $\sin 4\varphi$ survives the C4 schedule (≈ 5e-16) and dies at 45° (1.38) or under a slide (8.0e-1); three-plate closure — the sphere pair admits no third plate (residual of $h_B - h_A$: 2.6e-1) while the twisted trio closes (0); ripple survives only full-period slides.
+- **Security scan:** no credential strings in any workspace file.
+- **Compilation was not re-verified** — this sandbox has no Lean toolchain (no `lean`, `lake`, or `elan` on PATH). The exit-0 / standard-three-axioms result on Lean 4.36.0 stands as reported by the authoring session and recorded in `whitworth_lean/README.md` and the entry's "Formal verification" section.
+
+Upload: all artefacts pushed to `main` as one commit — `whitworth_lean/Whitworth.lean`, `whitworth_lean/README.md`, `whitworth_lean/lean-toolchain`, `scripts/whitworth_verify.py`, `sources/whitworth_debate_GLM_entry.md` — together with the updated `README.md` and this log; the upload was verified through the GitHub API afterwards.
+
+## Project state (current)
 
 | Item | State |
 | --- | --- |
-| Source material | Located: the Whitworth three-plate debate (archived under `sources/`) |
-| Mathematical targets identified | Survivor theorem; rotation-subgroup case analysis; dense-subgroup requirement; monotone infimum fixed point |
-| Lean code | None produced yet — the next step |
-| Known gap | The source document references an image `whitworth_survivors.png` that was not present in the workspace |
+| Source material | The original debate and the GLM entry, both under `sources/` |
+| Machine-checked core | `whitworth_lean/Whitworth.lean`: standalone Lean 4, zero dependencies, 13 content theorems (15 top-level declarations plus 10 `@[simp]` helpers) |
+| Numerical checks | `scripts/whitworth_verify.py`; re-run in this session, all results reproduced |
+| Compilation status | Verified on Lean 4.36.0 by the authoring parallel session; not recompiled here (no toolchain in the sandbox) |
+| Not yet formalized | Sphere uniqueness (character theory); ripple/lobed rows; infimum/Tarski argument; ℝ port with Mathlib |
+| Known gap | `whitworth_survivors.png`, referenced by the original debate, was never present in the workspace |
 
 ---
 
